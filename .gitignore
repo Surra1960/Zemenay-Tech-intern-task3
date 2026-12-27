@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Generated runtime workspaces & test artifacts
+workspace/
+playwright-report/
+test-results/
+.env
+.env.*
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
