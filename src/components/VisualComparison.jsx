@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { apiUrl } from "../config/api.js";
 
 export default function VisualComparison({ comparison }) {
   const [device, setDevice] = useState("desktop");
@@ -109,11 +110,11 @@ export default function VisualComparison({ comparison }) {
         <div className="side-by-side">
           <div className="shot-col">
             <h4>Original ({vp.viewportWidth}px)</h4>
-            <img src={vp.originalUrl} alt={`Original ${device}`} />
+            <img src={apiUrl(vp.originalUrl)} alt={`Original ${device}`} />
           </div>
           <div className="shot-col">
             <h4>Generated ({vp.viewportWidth}px)</h4>
-            <img src={vp.generatedUrl} alt={`Generated ${device}`} />
+            <img src={apiUrl(vp.generatedUrl)} alt={`Generated ${device}`} />
           </div>
         </div>
       )}
@@ -122,13 +123,13 @@ export default function VisualComparison({ comparison }) {
         <div className="overlay-container">
           <img
             className="overlay-base"
-            src={vp.originalUrl}
+            src={apiUrl(vp.originalUrl)}
             alt={`Original ${device}`}
           />
           <img
             className="overlay-top"
             style={{ opacity: overlayAlpha / 100 }}
-            src={vp.generatedUrl}
+            src={apiUrl(vp.generatedUrl)}
             alt={`Generated ${device}`}
           />
         </div>
@@ -137,7 +138,7 @@ export default function VisualComparison({ comparison }) {
       {vp && mode === "diff" && (
         <div className="diff-container">
           {vp.diffUrl ? (
-            <img src={vp.diffUrl} alt={`Pixel diff ${device}`} />
+            <img src={apiUrl(vp.diffUrl)} alt={`Pixel diff ${device}`} />
           ) : (
             <p>Diff image not available for {device}.</p>
           )}

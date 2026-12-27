@@ -1,9 +1,10 @@
 ﻿import { useEffect, useState } from "react";
 import VisualComparison from "./components/VisualComparison.jsx";
+import { apiUrl } from "./config/api.js";
 import "./App.css";
 
 async function postJson(endpoint, body) {
-  const response = await fetch(endpoint, {
+  const response = await fetch(apiUrl(endpoint), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -33,7 +34,7 @@ export default function App() {
 
   async function refreshProjects() {
     try {
-      const res = await fetch("/api/projects");
+      const res = await fetch(apiUrl("/api/projects"));
       if (res.ok) {
         const data = await res.json();
         setProjects(data.projects || []);
@@ -45,7 +46,7 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/projects")
+    fetch(apiUrl("/api/projects"))
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (active && data?.projects) {
@@ -63,7 +64,7 @@ export default function App() {
     setBusyStep("load");
     setStatusMessage(`Loading workspace ${folder}...`);
     try {
-      const res = await fetch(`/api/projects/${encodeURIComponent(folder)}`);
+      const res = await fetch(apiUrl(`/api/projects/${encodeURIComponent(folder)}`));
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to load project.");
       setSiteFolder(data.siteFolder);
